@@ -150,10 +150,18 @@ async function tryLoadSharedBridge(shareParams) {
 
   const anchorId = params.get("anchor") || params.get("a");
   const anchor = anchorId ? `https://open.spotify.com/track/${anchorId}` : null;
-  const trackIds = (params.get("tracks") || "")
+  const tracksParam = params.get("tracks");
+  const trackIds = (tracksParam || "")
     .split(",")
     .map(s => s.trim())
     .filter(id => /^[A-Za-z0-9]{22}$/.test(id));
+
+  if (tracksParam !== null && trackIds.length < 8) {
+    stopBridgeProgress();
+    setBridgeLoading(false);
+    showBridgeError("Could not load shared bridge — link may be truncated. Generate a new bridge and copy again.");
+    return;
+  }
 
   try {
     let session;
