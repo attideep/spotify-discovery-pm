@@ -932,7 +932,7 @@ function renderNoveltyJourney(tracks) {
     <div class="novelty-journey__track">
       <div class="novelty-journey__fill"></div>
       ${tracks.map((t, i) => `
-        <button type="button" class="novelty-journey__dot" style="left:${Math.max(4, Math.min(96, (t.novelty_score || (i + 1) / 8) * 100))}%;animation-delay:${0.15 + i * 0.08}s" data-idx="${i}" title="${t.name}"></button>
+        <button type="button" class="novelty-journey__dot" style="left:${Math.max(4, Math.min(96, (t.novelty_score || (i + 1) / 8) * 100))}%;animation-delay:${0.15 + i * 0.08}s" data-idx="${i}" title="${escapeHtml(t.name || "")}"></button>
       `).join("")}
     </div>`;
   el.querySelectorAll(".novelty-journey__dot").forEach(dot => {
